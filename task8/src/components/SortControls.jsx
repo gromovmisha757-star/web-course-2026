@@ -1,24 +1,25 @@
-import { memo } from 'react'
-import { SORTERS } from '../utils/sorters'
+import { memo } from 'react';
 
-/**
- * @param {{current: string, onChange: (id: string) => void}} props
- */
+const SORTERS = [
+  { id: 'default', label: 'По умолчанию' },
+  { id: 'alpha-asc', label: 'Алфавит А→Я' },
+  { id: 'alpha-desc', label: 'Алфавит Я→А' },
+  { id: 'date-desc', label: 'Сначала новые' },
+  { id: 'date-asc', label: 'Сначала старые' },
+];
+
 function SortControls({ current, onChange }) {
   return (
-    <div className="sort">
+    <div className="sort-controls">
       <label>
         Сортировка:{' '}
         <select value={current} onChange={(e) => onChange(e.target.value)}>
           {SORTERS.map((s) => (
-            <option key={s.id} value={s.id}>
-              {s.label}
-            </option>
+            <option key={s.id} value={s.id}>{s.label}</option>
           ))}
         </select>
       </label>
     </div>
-  )
+  );
 }
-
-export default memo(SortControls)
+export default memo(SortControls);

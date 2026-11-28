@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Лента постов — лабораторная №7</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header class="page-header">
+        <h1>Лента постов</h1>
+        <p class="subtitle">Бесконечный скролл, поиск и обработка ошибок</p>
+    </header>
+
+    <main>
+        <section class="search-panel" aria-label="Поиск по постам">
+            <input
+                type="text"
+                id="searchInput"
+                class="search-input"
+                placeholder="Поиск по заголовку…"
+                autocomplete="off"
+                aria-label="Поиск по заголовку"
+            >
+            <span id="searchInfo" class="search-info" aria-live="polite"></span>
+        </section>
+
+        <section id="postsContainer" class="posts-container" aria-live="polite"></section>
+
+        <div id="loadingIndicator" class="loading-indicator hidden">
+            <span class="spinner" aria-hidden="true"></span>
+            <span>Загрузка…</span>
+        </div>
+
+        <div id="errorMessage" class="error-message hidden" role="alert"></div>
+
+        <div id="endMessage" class="end-message hidden">Больше постов нет</div>
+    </main>
+
+    <script src="script.js" defer></script>
+</body>
+</html>
