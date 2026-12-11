@@ -24,8 +24,12 @@ export default function AddTransaction() {
       })
     });
     
-    if (res.ok) router.push('/');
-    else alert('Ошибка при сохранении');
+    if (res.ok) {
+      router.push('/');
+      router.refresh(); 
+    } else {
+      alert('Ошибка при сохранении');
+    }
   }
 
   return (
@@ -41,7 +45,7 @@ export default function AddTransaction() {
           <label>Категория</label>
           <select required value={form.category_id} onChange={e => setForm({...form, category_id: e.target.value})}>
             <option value="">Выберите категорию</option>
-            {categories.map(c => <option key={c.id} value={c.id}>{c.name} ({c.type === 'income' ? 'Доход' : 'Расход'})</option>)}
+            {categories.map(c => <option key={c.id} value={c.id}>{c.name}</option>)}
           </select>
         </div>
 

@@ -1,12 +1,10 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
-  /* config options here */
+  // Отключаем экспериментальные фичи, которые ломают кэш
+  cacheComponents: false,
   experimental: {
-    agentFeedback: true,
-  },
-  cacheComponents: true,
-  partialPrefetching: true,
-  reactCompiler: true,
+    partialPrefetching: false
+  }
 };
 
 export default nextConfig;

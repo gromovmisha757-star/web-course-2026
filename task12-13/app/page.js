@@ -7,7 +7,7 @@ export default function Home() {
   const [filterType, setFilterType] = useState('');
 
   async function loadTransactions() {
-    const res = await fetch(`/api/transactions?type=${filterType}`);
+    const res = await fetch(`/api/transactions?type=${filterType}`, { cache: 'no-store' });
     const data = await res.json();
     setTransactions(data);
   }
@@ -19,7 +19,7 @@ export default function Home() {
   async function handleDelete(id) {
     if (!confirm('Удалить транзакцию?')) return;
     await fetch(`/api/transactions/${id}`, { method: 'DELETE' });
-    loadTransactions();
+    loadTransactions(); 
   }
 
   const income = transactions.filter(t => t.category_type === 'income').reduce((acc, t) => acc + t.amount, 0);
@@ -31,7 +31,6 @@ export default function Home() {
       
       <div className="toolbar">
         <Link href="/add" className="btn btn-primary">+ Добавить операцию</Link>
-        
         <div>
           <label>Фильтр: </label>
           <select value={filterType} onChange={(e) => setFilterType(e.target.value)} style={{ padding: '8px' }}>

@@ -2,7 +2,7 @@ import db from '@/lib/db';
 import { NextResponse } from 'next/server';
 
 export async function GET(request, { params }) {
-  const { id } = params;
+  const id = (await params).id;
   const transaction = db.prepare(`
     SELECT t.*, c.name as category_name, c.type as category_type 
     FROM transactions t 
@@ -14,20 +14,8 @@ export async function GET(request, { params }) {
   return NextResponse.json(transaction);
 }
 
-export async function PUT(request, { params }) {
-  const { id } = params;
-  try {
-    const { amount, category_id, date, comment } = await request.json();
-    db.prepare('UPDATE transactions SET amount=?, category_id=?, date=?, comment=? WHERE id=?')
-      .run(amount, category_id, date, comment, id);
-    return NextResponse.json({ success: true });
-  } catch (error) {
-    return NextResponse.json({ error: 'Ошибка обновления' }, { status: 400 });
-  }
-}
-
 export async function DELETE(request, { params }) {
-  const { id } = params;
+  const id = (await params).id;
   db.prepare('DELETE FROM transactions WHERE id=?').run(id);
   return NextResponse.json({ success: true });
 }
