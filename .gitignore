@@ -1,0 +1,31 @@
+# Зависимости
+node_modules/
+.pnp
+.pnp.js
+
+# Сборка Next.js (кэш)
+.next/
+out/
+build/
+
+# Переменные окружения
+.env
+.env*.local
+
+# Логи
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# Системный мусор
+.DS_Store
+Thumbs.db
+
+# Файлы базы данных (твой SQLite)
+*.db
+*.sqlite
+*.sqlite3
+
+# Файлы редакторов
+.vscode/
+.idea/
