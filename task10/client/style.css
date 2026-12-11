@@ -1,0 +1,8 @@
+body { font-family: sans-serif; max-width: 800px; margin: 0 auto; padding: 20px; }
+form { display: flex; gap: 10px; margin-bottom: 20px; flex-wrap: wrap; }
+input, select, button { padding: 8px; }
+.transaction { padding: 10px; margin-bottom: 5px; border: 1px solid #ccc; display: flex; justify-content: space-between; }
+.transaction.income { border-left: 5px solid green; }
+.transaction.expense { border-left: 5px solid red; }
+#filters { margin-bottom: 20px; display: flex; gap: 10px; }
+#summary { font-size: 1.2em; margin-bottom: 20px; background: #f4f4f4; padding: 10px; } 

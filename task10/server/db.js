@@ -2,7 +2,7 @@ import Database from 'better-sqlite3';
 
 const db = new Database('database.sqlite');
 
-// Создание таблиц (из задания)
+
 db.exec(`
   CREATE TABLE IF NOT EXISTS categories (
     id INTEGER PRIMARY KEY AUTOINCREMENT,
@@ -20,7 +20,7 @@ db.exec(`
   );
 `);
 
-// Добавление стартовых категорий, если таблица пуста
+
 const count = db.prepare('SELECT COUNT(*) as count FROM categories').get();
 if (count.count === 0) {
   const insert = db.prepare('INSERT INTO categories (name, type) VALUES (?, ?)');

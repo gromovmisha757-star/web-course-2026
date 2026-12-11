@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Zen-Money</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <h1>Zen-Money</h1>
+
+    <!-- Форма добавления -->
+    <form id="transaction-form">
+        <input type="number" id="amount" placeholder="Сумма" required step="0.01">
+        
+        <select id="category" required>
+            <option value="">Загрузка категорий...</option>
+        </select>
+        
+        <input type="date" id="date" required>
+        <input type="text" id="comment" placeholder="Комментарий">
+        <button type="submit">Добавить</button>
+    </form>
+
+    <!-- Фильтры -->
+    <div id="filters">
+        <select id="filter-type">
+            <option value="">Все типы</option>
+            <option value="income">Доходы</option>
+            <option value="expense">Расходы</option>
+        </select>
+        <input type="date" id="filter-from">
+        <input type="date" id="filter-to">
+    </div>
+
+    <!-- Сводка -->
+    <div id="summary"></div>
+
+    <!-- Список транзакций -->
+    <div id="transactions-list"></div>
+
+    <!-- Подключаем скрипт -->
+    <script type="module" src="app.js"></script>
+</body>
+</html>
