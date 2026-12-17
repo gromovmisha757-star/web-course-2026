@@ -1,0 +1,22 @@
+# зависимости
+node_modules/
+
+# логи и кэш npm
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.npm/
+
+# системные файлы ОС
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# временные файлы редакторов
+*.swp
+*.swo
+.vscode/
+.idea/
+
+# результаты coverage (если будете запускать jest --coverage)
+coverage/

@@ -4,16 +4,19 @@ let history = [];
 let attempts = 0;
 let isFinished = false;
 
-// DOM-элементы
-const input = document.getElementById('guess-input');
-const message = document.getElementById('message');
-const historyList = document.getElementById('history');
-const attemptsEl = document.getElementById('attempts');
+// DOM-элементы (только если мы в браузере)
+let input, message, historyList, attemptsEl;
+if (typeof document !== 'undefined') {
+  input = document.getElementById('guess-input');
+  message = document.getElementById('message');
+  historyList = document.getElementById('history');
+  attemptsEl = document.getElementById('attempts');
+}
 
-// 2. ЛОГИКА (по требованию лабы - отдельные функции)
+// 2. ЛОГИКА
 function generateSecret() {
   const digits = ['0','1','2','3','4','5','6','7','8','9'];
-  digits.sort(() => Math.random() - 0.5); // перемешиваем
+  digits.sort(() => Math.random() - 0.5);
   return digits.slice(0, 4).join('');
 }
 
@@ -22,23 +25,23 @@ function validateInput(value) {
   if (!/^\d+$/.test(value)) return 'Разрешены только цифры';
   if (value.length !== 4) return 'Нужно ровно 4 цифры';
   if (new Set(value).size !== 4) return 'Цифры не должны повторяться';
-  return null; // null значит "ошибок нет"
+  return null;
 }
 
-function countBullsAndCows(guess) {
+// Принимает guess и secretValue (по умолчанию — текущий secret)
+function countBullsAndCows(guess, secretValue = secret) {
   let bulls = 0, cows = 0;
   for (let i = 0; i < 4; i++) {
-    if (guess[i] === secret[i]) bulls++;
-    else if (secret.includes(guess[i])) cows++;
+    if (guess[i] === secretValue[i]) bulls++;
+    else if (secretValue.includes(guess[i])) cows++;
   }
   return { bulls, cows };
 }
 
-// 3. РЕНДЕР (из массива history)
+// 3. РЕНДЕР
 function render() {
+  if (typeof document === 'undefined') return;
   attemptsEl.textContent = attempts;
-  
-  // Рендерим историю (переворачиваем, чтобы новые были сверху)
   historyList.innerHTML = history.map(item => `
     <li class="history__item">
       <span class="history__guess">${item.guess}</span>
@@ -51,6 +54,7 @@ function render() {
 
 // 4. УПРАВЛЕНИЕ ИГРОЙ
 function showMessage(text, type) {
+  if (typeof document === 'undefined') return;
   message.textContent = text;
   message.className = 'game__message' + (type ? ` game__message--${type}` : '');
 }
@@ -60,22 +64,23 @@ function startNewGame() {
   history = [];
   attempts = 0;
   isFinished = false;
-  
-  input.disabled = false;
-  input.value = '';
-  input.focus();
-  document.getElementById('check-btn').disabled = false;
-  
-  render();
-  showMessage('Новая игра! Введите 4 цифры.', 'info');
+
+  if (typeof document !== 'undefined') {
+    input.disabled = false;
+    input.value = '';
+    input.focus();
+    document.getElementById('check-btn').disabled = false;
+    render();
+    showMessage('Новая игра! Введите 4 цифры.', 'info');
+  }
 }
 
 function handleGuess() {
-  if (isFinished) return;
+  if (isFinished || typeof document === 'undefined') return;
 
   const value = input.value.trim();
   const error = validateInput(value);
-  
+
   if (error) {
     showMessage(error, 'error');
     return;
@@ -84,9 +89,7 @@ function handleGuess() {
   const result = countBullsAndCows(value);
   history.push({ guess: value, bulls: result.bulls, cows: result.cows });
   attempts++;
-  
   render();
-  input.value = '';
 
   if (result.bulls === 4) {
     isFinished = true;
@@ -98,13 +101,24 @@ function handleGuess() {
   }
 }
 
-// 5. СОБЫТИЯ
-document.getElementById('check-btn').addEventListener('click', handleGuess);
-document.getElementById('new-btn').addEventListener('click', startNewGame);
-input.addEventListener('keydown', (e) => { if (e.key === 'Enter') handleGuess(); });
-input.addEventListener('input', (e) => {
-  e.target.value = e.target.value.replace(/\D/g, '').slice(0, 4);
-});
+// 5. СОБЫТИЯ (только для браузера)
+if (typeof document !== 'undefined') {
+  document.getElementById('check-btn').addEventListener('click', handleGuess);
+  document.getElementById('new-btn').addEventListener('click', startNewGame);
+  input.addEventListener('keydown', (e) => { if (e.key === 'Enter') handleGuess(); });
+  input.addEventListener('input', (e) => {
+    e.target.value = e.target.value.replace(/\D/g, '').slice(0, 4);
+  });
+  startNewGame();
+}
 
-// Запуск при загрузке страницы
-startNewGame();
+if (typeof module !== 'undefined' && module.exports) {
+  module.exports = {
+    generateSecret,
+    validateInput,
+    countBullsAndCows,
+    // для тестов состояния, если понадобится
+    _setSecretForTest: (s) => { secret = s; },
+    _getSecretForTest: () => secret
+  };
+}
