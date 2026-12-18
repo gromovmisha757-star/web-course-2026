@@ -1,0 +1,62 @@
+<main class="game">
+  <header class="game__header">
+    <h1 class="game__title">Быки и коровы</h1>
+    <p class="game__subtitle">
+      Компьютер загадал 4 неповторяющиеся цифры. Угадай за минимальное число попыток.
+    </p>
+  </header>
+
+  <section class="game__panel">
+    <label class="field">
+      <span class="field__label">Твоя попытка</span>
+      <input
+        type="text"
+        class="field__input"
+        maxlength="4"
+        inputmode="numeric"
+        autocomplete="off"
+        placeholder="0000"
+        [(ngModel)]="guess"
+        [disabled]="game.isFinished"
+        (keydown.enter)="onCheck()"
+      >
+    </label>
+
+    <div class="game__buttons">
+      <button type="button" class="btn btn--primary" (click)="onCheck()" [disabled]="game.isFinished">
+        Проверить
+      </button>
+      <button type="button" class="btn btn--ghost" (click)="onNewGame()">
+        Новая игра
+      </button>
+    </div>
+
+    <p *ngIf="message" class="game__message" [ngClass]="'game__message--' + messageType">
+      {{ message }}
+    </p>
+
+    <div class="stats">
+      <div class="stats__item">
+        <span class="stats__label">Попыток</span>
+        <span class="stats__value">{{ game.attempts }}</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="history">
+    <h2 class="history__title">История попыток</h2>
+
+    <p *ngIf="game.history.length === 0" class="history__empty">Список пуст</p>
+    <p *ngIf="game.isFinished" class="history__finished">Игра окончена</p>
+
+    <ul class="history__list" *ngIf="game.history.length > 0">
+      <li class="history__item" *ngFor="let item of game.history">
+        <span class="history__guess">{{ item.guess }}</span>
+        <span class="history__result">
+          <strong>{{ item.bulls }}</strong> бык(а),
+          <strong>{{ item.cows }}</strong> коров(а)
+        </span>
+      </li>
+    </ul>
+  </section>
+</main>
